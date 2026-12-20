@@ -2,8 +2,8 @@
 //
 // lastmod is filled automatically:
 //   - Blog posts → datePublished/dateModified from src/data/blog-posts.ts
-//   - Static pages → mtime of the corresponding page component file
-//   - Fallback → today
+//   - Static pages → mtime of the corresponding page component file, when available
+//   - Missing source timestamps → omit lastmod (never substitute the generation date)
 
 import { writeFileSync, statSync, existsSync } from "fs";
 import { resolve } from "path";
@@ -17,8 +17,6 @@ interface SitemapEntry {
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
-
-const today = new Date().toISOString().split("T")[0];
 
 const fileMtime = (relPath: string): string | undefined => {
   const abs = resolve(relPath);
@@ -77,7 +75,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
 ].map((e) => ({
   ...e,
-  lastmod: fileMtime(ROUTE_TO_FILE[e.path] ?? "") ?? today,
+  lastmod: fileMtime(ROUTE_TO_FILE[e.path] ?? ""),
 }));
 
 const blogEntries: SitemapEntry[] = BLOG_POSTS.map((post) => ({

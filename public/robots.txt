@@ -24,4 +24,4 @@ Disallow: /
 # ============================================================
 # SITEMAP OFICIAL (Apenas o domínio principal de produção)
 # ============================================================
-Sitemap: https://vercel.app
+Sitemap: https://tikvahpsycem.lovable.app/sitemap.xml
