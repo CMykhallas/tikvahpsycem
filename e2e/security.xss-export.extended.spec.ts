@@ -7,7 +7,7 @@ import { test, expect, Page } from "@playwright/test";
 
 const AUTH_STATUS = process.env.LOVABLE_BROWSER_AUTH_STATUS;
 
-// eslint-disable-next-line no-template-curly-in-string
+ 
 const POLYGLOT = "jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert() )//";
 
 const PAYLOADS = [

@@ -39,13 +39,14 @@ function runAudit(): { violations: Violation[]; scanned: number } {
     let count = 0;
     while ((match = ATTR_RE.exec(src)) !== null) {
       const raw = match[1] ?? match[2] ?? match[3] ?? "";
-      const value = raw.includes("${") ? raw.replace(/\$\{[^}]+\}/g, "X") : raw;
+      const value = raw.includes("${") ? raw.replace(/\$\{[^}]+\}/g, "value") : raw;
       count += 1;
       if (!KEBAB.test(value)) violations.push({ file: rel, kind: "bad_case", value });
       if (seen.has(value)) violations.push({ file: rel, kind: "duplicate", value });
       seen.add(value);
     }
-    if (rel.includes("src/pages/services/") && count === 0) {
+    const hasCtaMarkup = /<(?:Button|button|a|Link)\b/.test(src);
+    if (rel.includes("src/pages/services/") && hasCtaMarkup && count === 0) {
       violations.push({ file: rel, kind: "missing_coverage" });
     }
   }

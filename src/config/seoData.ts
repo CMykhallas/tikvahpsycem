@@ -11,7 +11,7 @@ export interface RouteSchema {
   schemaData: object;
 }
 
-const BASE_URL = "https://lovable.app";
+const BASE_URL = "https://tikvahpsycem.lovable.app";
 
 export const seoData: Record<string, RouteSchema> = {
   home: {
@@ -26,14 +26,14 @@ export const seoData: Record<string, RouteSchema> = {
       "name": "Tikvah Psychological Center & Multiservice",
       "url": BASE_URL,
       "logo": `${BASE_URL}/tikvah-logo.jpg`,
-      "telephone": "[+258 82 759 2980](tel:+258827592980)",
+      "telephone": "+258827592980",
       "email": "suporte.oficina.psicologo@proton.me",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Maputo",
         "addressCountry": "MZ"
       },
-      "priceRange": "\$\$"
+      "priceRange": "$$"
     }
   },
   

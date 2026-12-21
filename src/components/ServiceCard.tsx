@@ -10,9 +10,9 @@ interface ServiceCardProps {
   id: string;
   name: string;
   description: string;
-  price: number;
+  price: number | null;
   currency: string;
-  duration_minutes?: number;
+  duration_label?: string | null;
   category: string;
 }
 
@@ -22,7 +22,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   description,
   price,
   currency,
-  duration_minutes,
+  duration_label,
   category
 }) => {
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
               className="text-right"
             >
               <div className="text-2xl font-bold text-primary">
-                {price.toLocaleString()} {currency}
+                {price !== null ? `${price.toLocaleString("pt-MZ")} ${currency}` : "Sob consulta"}
               </div>
             </motion.div>
           </div>
@@ -60,10 +60,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
         <CardContent className="flex-1">
           <p className="text-muted-foreground mb-4">{description}</p>
           
-          {duration_minutes && (
+          {duration_label && (
             <div className="flex items-center text-sm text-muted-foreground mb-2">
               <Clock className="w-4 h-4 mr-2" />
-              {duration_minutes} minutos
+              {duration_label}
             </div>
           )}
           

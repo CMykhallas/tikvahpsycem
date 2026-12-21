@@ -469,7 +469,7 @@ export class InputValidator {
   sanitizeString(input: string, maxLength: number = 1000, ip: string = 'unknown', endpoint: string = 'unknown'): string {
     const original = input;
     
-    let sanitized = input
+    const sanitized = input
       .trim()
       .slice(0, maxLength)
       .replace(/[<>]/g, '') // Remove < e >

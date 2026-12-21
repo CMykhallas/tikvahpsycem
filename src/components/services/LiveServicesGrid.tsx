@@ -24,7 +24,7 @@ const formatPrice = (value: number | null, currency: string | null) => {
  * static ecosystem catalog below is never blocked by a backend outage.
  */
 export const LiveServicesGrid = () => {
-  const { data, isLoading, isError, error, refetch } = useServicesCatalog();
+  const { data, isLoading, isError, refetch } = useServicesCatalog();
 
   if (isLoading) {
     return (
@@ -61,8 +61,7 @@ export const LiveServicesGrid = () => {
               Catálogo ao vivo indisponível
             </h3>
             <p className="text-xs font-medium text-amber-900 mt-1">
-              {(error as Error)?.message ||
-                "Não foi possível ligar ao backend. O catálogo de referência abaixo permanece disponível."}
+              Não foi possível atualizar os dados neste momento. O catálogo institucional abaixo permanece disponível.
             </p>
             <button
               type="button"

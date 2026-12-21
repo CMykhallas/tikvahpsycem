@@ -116,7 +116,7 @@ export class TotpService {
         // Dinâmico truncamento (RFC 4226)
         const offset = new Uint8Array(hmac)[19] & 0x0f;
         const p = new DataView(hmac, offset, 4);
-        let codeInt = p.getUint32(0, false) & 0x7fffffff;
+        const codeInt = p.getUint32(0, false) & 0x7fffffff;
         const code = String(codeInt % 1000000).padStart(6, "0");
 
         if (code === token) {

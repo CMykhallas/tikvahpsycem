@@ -73,13 +73,16 @@ import {
   getEcosystemServiceContext,
   getEcosystemServicesByCategory,
   getIndexedEcosystemServices,
+  tikvahServicesEcosystem,
+  validateServiceCatalogIntegrity,
+} from "../services-ecosystem";
+
+import {
   serviceCatalogCategoryCount,
   serviceCatalogCategoryIds,
   serviceCatalogServiceCount,
-  tikvahServicesEcosystem,
   validateEcosystemCatalogStructure,
-  validateServiceCatalogIntegrity,
-} from "../services-ecosystem";
+} from "../service-catalog-linkage";
 
 
 /* ============================================================================
@@ -314,49 +317,35 @@ describe("Tikvah Services Ecosystem", () => {
     });
 
 
-    it("deve possuir preços de modalidade numéricos e não negativos", () => {
+    it("deve possuir preços de modalidade configurados, finitos e positivos", () => {
       for (const category of tikvahServicesEcosystem) {
         for (const service of category.items) {
-          for (const modalidade of VALID_MODALITIES) {
-            const price =
-              service.precosPorModalidade[
-                modalidade
-              ];
-
-            expect(
-              typeof price
-            ).toBe("number");
-
-            expect(
-              Number.isFinite(price)
-            ).toBe(true);
-
-            expect(
-              price
-            ).toBeGreaterThanOrEqual(0);
+          for (const price of Object.values(
+            service.precosPorModalidade
+          )) {
+            expect(typeof price).toBe("number");
+            expect(Number.isFinite(price)).toBe(true);
+            expect(price).toBeGreaterThan(0);
           }
         }
       }
     });
 
 
-    it("deve possuir preços por tipo de cliente numéricos e não negativos", () => {
+    it("deve usar null para preços de cliente não aplicáveis", () => {
       for (const category of tikvahServicesEcosystem) {
         for (const service of category.items) {
           for (const price of Object.values(
             service.precosPorCliente
           )) {
-            expect(
-              typeof price
-            ).toBe("number");
+            if (price === null) {
+              expect(price).toBeNull();
+              continue;
+            }
 
-            expect(
-              Number.isFinite(price)
-            ).toBe(true);
-
-            expect(
-              price
-            ).toBeGreaterThanOrEqual(0);
+            expect(typeof price).toBe("number");
+            expect(Number.isFinite(price)).toBe(true);
+            expect(price).toBeGreaterThanOrEqual(0);
           }
         }
       }
@@ -416,21 +405,16 @@ describe("Tikvah Services Ecosystem", () => {
     });
 
 
-    it("modalidades não permitidas podem possuir preço zero", () => {
-      /*
-       * Este teste documenta deliberadamente uma regra do modelo comercial:
-       *
-       * preço zero NÃO significa necessariamente serviço gratuito.
-       *
-       * Pode significar que a modalidade não é aplicável ao serviço.
-       *
-       * Portanto, não devemos impor:
-       *
-       *   preço > 0
-       *
-       * para todas as modalidades.
-       */
-      expect(true).toBe(true);
+    it("modalidades não permitidas não devem possuir preço configurado", () => {
+      for (const category of tikvahServicesEcosystem) {
+        for (const service of category.items) {
+          for (const modalidade of VALID_MODALITIES) {
+            if (!service.modalidadesPermitidas.includes(modalidade)) {
+              expect(service.precosPorModalidade[modalidade]).toBeUndefined();
+            }
+          }
+        }
+      }
     });
   });
 

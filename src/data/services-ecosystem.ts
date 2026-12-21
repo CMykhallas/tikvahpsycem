@@ -578,8 +578,8 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         },
         precosPorCliente: {
           individualidades: comIva(6500),
-          casal: comIva(0),
-          familia: comIva(0),
+          casal: null,
+          familia: null,
           empresas: comIva(10440),
           ong: comIva(9800),
           associacoes: comIva(9600)
@@ -606,8 +606,8 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         },
         precosPorCliente: {
           individualidades: comIva(5000),
-          casal: comIva(0),
-          familia: comIva(0),
+          casal: null,
+          familia: null,
           empresas: comIva(11600),
           ong: comIva(8000),
           associacoes: comIva(7800)
@@ -640,8 +640,8 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         },
         precosPorCliente: {
           individualidades: comIva(6000),
-          casal: comIva(0),
-          familia: comIva(0),
+          casal: null,
+          familia: null,
           empresas: comIva(13920),
           ong: comIva(9600),
           associacoes: comIva(9200)
@@ -669,7 +669,7 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         precosPorCliente: {
           individualidades: comIva(3500),
           casal: comIva(4500),
-          familia: comIva(0),
+          familia: null,
           empresas: comIva(8100),
           ong: comIva(5600),
           associacoes: comIva(5400)
@@ -696,8 +696,8 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         },
         precosPorCliente: {
           individualidades: comIva(2500),
-          casal: comIva(0),
-          familia: comIva(0),
+          casal: null,
+          familia: null,
           empresas: comIva(5800),
           ong: comIva(4000),
           associacoes: comIva(3900)
@@ -729,9 +729,9 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
           hibrido: comIva(11500)
         },
         precosPorCliente: {
-          individualidades: comIva(0),
-          casal: comIva(0),
-          familia: comIva(0),
+          individualidades: null,
+          casal: null,
+          familia: null,
           empresas: comIva(13920),
           ong: comIva(13440),
           associacoes: comIva(13200)
@@ -758,8 +758,8 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         },
         precosPorCliente: {
           individualidades: comIva(2800),
-          casal: comIva(0),
-          familia: comIva(0),
+          casal: null,
+          familia: null,
           empresas: comIva(9280),
           ong: comIva(6400),
           associacoes: comIva(6200)
@@ -780,15 +780,14 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         precoBaseMZN: 3500,// TODO: preço indicativo, confirmar com o negócio antes de publicar
         precoComIvaMZN: comIva(3500),
         precosPorModalidade: {
-          online: comIva(0),
           presencial: comIva(3500),
           hibrido: comIva(3300)
         },
         precosPorCliente: {
           individualidades: comIva(3500),
-          casal: comIva(0),
+          casal: null,
           familia: comIva(4800),
-          empresas: comIva(0),
+          empresas: null,
           ong: comIva(5500),
           associacoes: comIva(5300)
         }
@@ -808,15 +807,14 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         precoBaseMZN: 6000,// TODO: preço indicativo, confirmar com o negócio antes de publicar
         precoComIvaMZN: comIva(6000),
         precosPorModalidade: {
-          online: comIva(0),
           presencial: comIva(6000),
           hibrido: comIva(5700)
         },
         precosPorCliente: {
-          individualidades: comIva(0),
-          casal: comIva(0),
-          familia: comIva(0),
-          empresas: comIva(0),
+          individualidades: null,
+          casal: null,
+          familia: null,
+          empresas: null,
           ong: comIva(6960),
           associacoes: comIva(6960)
         }
@@ -847,9 +845,9 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
           hibrido: comIva(3900)
         },
         precosPorCliente: {
-          individualidades: comIva(0),
-          casal: comIva(0),
-          familia: comIva(0),
+          individualidades: null,
+          casal: null,
+          familia: null,
           empresas: comIva(9280),
           ong: comIva(5600),
           associacoes: comIva(5800)
@@ -870,14 +868,13 @@ export const tikvahServicesEcosystem: readonly ServiceCategory[] = [
         precoBaseMZN: 4500,// TODO: preço indicativo, confirmar com o negócio antes de publicar
         precoComIvaMZN: comIva(4500),
         precosPorModalidade: {
-          online: comIva(0),
           presencial: comIva(4500),
           hibrido: comIva(4300)
         },
         precosPorCliente: {
-          individualidades: comIva(0),
-          casal: comIva(0),
-          familia: comIva(0),
+          individualidades: null,
+          casal: null,
+          familia: null,
           empresas: comIva(10440),
           ong: comIva(6300),
           associacoes: comIva(6300)

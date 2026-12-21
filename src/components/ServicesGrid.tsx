@@ -2,10 +2,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ServiceCard } from "./ServiceCard";
-import { useServices } from "@/hooks/useServices";
+import { useServicesCatalog } from "@/hooks/useServicesCatalog";
 
 export const ServicesGrid: React.FC = () => {
-  const { data: services, isLoading } = useServices();
+  const { data: services, isLoading, isError, refetch } = useServicesCatalog();
 
   if (isLoading) {
     return (
@@ -20,6 +20,21 @@ export const ServicesGrid: React.FC = () => {
         ))}
       </div>
     );
+  }
+
+  if (isError) {
+    return (
+      <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950">
+        <p>O catálogo de serviços não pôde ser atualizado. Pode continuar a marcação abaixo.</p>
+        <button type="button" onClick={() => refetch()} className="mt-2 font-semibold underline">
+          Tentar novamente
+        </button>
+      </div>
+    );
+  }
+
+  if (!services?.length) {
+    return <p className="text-muted-foreground">Não existem serviços publicados neste momento.</p>;
   }
 
   return (
@@ -39,10 +54,11 @@ export const ServicesGrid: React.FC = () => {
           <ServiceCard 
             id={service.id}
             name={service.title}
-            description={service.description}
-            price={1000}
-            currency="MZN"
-            category="Psicologia"
+            description={service.short_description || "Contacte-nos para conhecer este serviço."}
+            price={service.price_from}
+            currency={service.currency || "MZN"}
+            duration_label={service.duration_label}
+            category={service.area_name || "Serviços"}
           />
         </motion.div>
       ))}
