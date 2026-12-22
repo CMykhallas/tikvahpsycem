@@ -8,6 +8,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { SecurityLogger, securityMiddleware, validateOptionalJWT } from '../_shared/security.ts';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { decryptField, isEncrypted } from '../_shared/encryption.ts';
+import { validatedPaymentCents } from '../_shared/order-payment-validation.ts';
 
 const logStep = (step: string, details?: any) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
@@ -132,7 +133,7 @@ serve(async (req) => {
     // =========================================
     const { data: order, error: orderLoadError } = await supabase
       .from('orders')
-      .select('id, amount, status, user_id, order_access_token, token_expires_at')
+      .select('id, amount, products, status, user_id, order_access_token, token_expires_at')
       .eq('id', orderId)
       .maybeSingle();
 
@@ -168,7 +169,8 @@ serve(async (req) => {
       if (!orderToken || typeof orderToken !== 'string') {
         return await denyAccess('MISSING_ORDER_TOKEN');
       }
-      if (!order.token_expires_at || new Date(order.token_expires_at) < new Date()) {
+      const expiresAt = Date.parse(order.token_expires_at ?? '');
+      if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
         return await denyAccess('ORDER_TOKEN_EXPIRED');
       }
       let storedToken: string | null = null;
@@ -192,7 +194,24 @@ serve(async (req) => {
     // VALOR DERIVADO DO SERVIDOR (nunca do cliente)
     // orders.amount está em centavos
     // =========================================
-    const validAmount = Math.round(Number(order.amount)) / 100;
+    // The stored amount is not trusted: legacy public INSERT policies may
+    // have admitted forged orders. Reconcile every line with catalogue data.
+    const cart = order.products;
+    if (!Array.isArray(cart) || cart.length < 1 || cart.length > 50 || cart.some(item => !item || typeof item.id !== 'string')) {
+      return await denyAccess('INVALID_ORDER_CART');
+    }
+    const { data: catalogue, error: catalogueError } = await supabase
+      .from('products')
+      .select('id, price_after_discount, active')
+      .in('id', cart.map(item => item.id));
+    if (catalogueError || !catalogue) {
+      return await denyAccess('CATALOGUE_UNAVAILABLE');
+    }
+    const paymentCents = validatedPaymentCents(order.amount, cart, catalogue);
+    if (paymentCents === null) {
+      return await denyAccess('ORDER_PRICE_MISMATCH');
+    }
+    const validAmount = paymentCents / 100;
     if (!isFinite(validAmount) || validAmount <= 0 || validAmount > 100000) {
       await logger.logIncident({
         incident_type: 'VALIDATION_FAILURE',
